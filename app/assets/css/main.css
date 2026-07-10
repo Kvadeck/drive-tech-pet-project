@@ -1,1 +1,87 @@
 @import "tailwindcss";
+
+@theme {
+    --breakpoint-laptop: 90rem;   /* 1440px */
+    --breakpoint-desktop: 120rem; /* 1920px */
+
+    /* Color system */
+
+    /* Absolute */
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+
+    /* Yellow */
+    --color-yellow-55: #FFD11A;
+    --color-yellow-60: #FFD633;
+    --color-yellow-70: #FFE066;
+    --color-yellow-80: #FFEB99;
+    --color-yellow-90: #FFF5CC;
+    --color-yellow-95: #FFFAE5;
+    --color-yellow-97: #FFFCF0;
+    --color-yellow-99: #FFFEFA;
+
+    /* Dark */
+    --color-dark-08: #141414;
+    --color-dark-10: #1A1A1A;
+    --color-dark-15: #262626;
+    --color-dark-20: #333333;
+    --color-dark-25: #404040;
+    --color-dark-30: #4D4D4D;
+    --color-dark-35: #595959;
+    --color-dark-40: #666666;
+
+    /* Grey */
+    --color-grey-50: #7E7E81;
+    --color-grey-60: #98989A;
+    --color-grey-70: #B3B3B3;
+    --color-grey-80: #CCCCCC;
+    --color-grey-90: #E4E4E7;
+    --color-grey-95: #F1F1F3;
+    --color-grey-97: #F7F7F8;
+    --color-grey-99: #FCFCFD;
+}
+
+:root {
+    /* Fluid spacing scale ( 390px → 1920px) */
+    --space-3xs: clamp(0.25rem, 0.2341rem + 0.0654vw, 0.3125rem);
+    --space-2xs: clamp(0.4375rem, 0.4056rem + 0.1307vw, 0.5625rem);
+    --space-xs: clamp(0.6875rem, 0.6397rem + 0.1961vw, 0.875rem);
+    --space-s: clamp(0.875rem, 0.8113rem + 0.2614vw, 1.125rem);
+    --space-m: clamp(1.3125rem, 1.2169rem + 0.3922vw, 1.6875rem);
+    --space-l: clamp(1.75rem, 1.6225rem + 0.5229vw, 2.25rem);
+    --space-xl: clamp(2.625rem, 2.4338rem + 0.7843vw, 3.375rem);
+    --space-2xl: clamp(3.5rem, 3.2451rem + 1.0458vw, 4.5rem);
+    --space-3xl: clamp(6.125rem, 5.6789rem + 1.8301vw, 7.875rem);
+
+    /* One-up pairs */
+    --space-3xs-2xs: clamp(0.25rem, 0.1703rem + 0.3268vw, 0.5625rem);
+    --space-2xs-xs: clamp(0.4375rem, 0.326rem + 0.4575vw, 0.875rem);
+    --space-xs-s: clamp(0.6875rem, 0.576rem + 0.4575vw, 1.125rem);
+    --space-s-m: clamp(0.875rem, 0.6679rem + 0.8497vw, 1.6875rem);
+    --space-m-l: clamp(1.3125rem, 1.0735rem + 0.9804vw, 2.25rem);
+    --space-l-xl: clamp(1.75rem, 1.3358rem + 1.6993vw, 3.375rem);
+    --space-xl-2xl: clamp(2.625rem, 2.1471rem + 1.9608vw, 4.5rem);
+    --space-2xl-3xl: clamp(3.5rem, 2.3848rem + 4.5752vw, 7.875rem);
+}
+
+/* Ограничивает контент по ширине: после 1920px размеры замирают */
+@utility page {
+    max-width: 120rem;
+    margin-inline: auto;
+}
+
+/*
+ * Боковые отступы (gutter) двумя плавными отрезками:
+ *   мобилка 390px  → 16px
+ *   laptop  1440px → 80px
+ *   desktop 1920px → 162px  (дальше упирается в max)
+ */
+@utility gutter {
+    /* отрезок 1: 390px → 1440px, 16px → 80px */
+    padding-inline: clamp(1rem, -0.4857rem + 6.0952vw, 5rem);
+
+    /* отрезок 2: 1440px → 1920px, 80px → 162px */
+    @variant laptop {
+        padding-inline: clamp(5rem, -10.375rem + 17.0833vw, 10.125rem);
+    }
+}

@@ -13,19 +13,22 @@ const navLinks: NavLink[] = [
 </script>
 
 <template>
-  <header>
-    <div>LOGO COMPONENT</div>
-    <nav>
-      <ul>
-        <li>Home</li>
-        <li>News</li>
-        <li>Podcasts</li>
-        <li>Resources</li>
+  <header class="page gutter flex items-center justify-between py-(--space-m) bg-dark-10">
+
+    <LayoutAppLogo />
+
+    <nav class="hidden laptop:block">
+      <ul class="flex items-center laptop:gap-(--space-m) desktop:gap-(--space-xl)">
+        <li
+          v-for="link in navLinks"
+          :key="link.to"
+        >
+          <UiNavLink
+            :to="link.to"
+            :label="link.label"
+          />
+        </li>
       </ul>
     </nav>
   </header>
 </template>
-
-<style scoped>
-
-</style>
