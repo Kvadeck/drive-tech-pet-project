@@ -13,22 +13,32 @@ const navLinks: NavLink[] = [
 </script>
 
 <template>
-  <header class="page gutter flex items-center justify-between py-(--space-m) bg-dark-10">
+  <header class="bg-dark-10">
+    <div class="desktop:py-(--space-m) laptop:py-(--space-s) u-container u-grid">
+      <div class="flex items-center justify-between">
+        <LayoutAppLogo />
 
-    <LayoutAppLogo />
+        <nav class="hidden laptop:block">
+          <ul class="flex items-center laptop:gap-(--space-m) desktop:gap-(--space-l)">
+            <li
+              v-for="link in navLinks"
+              :key="link.to"
+            >
+              <UiNavLink
+                :to="link.to"
+                :label="link.label"
+              />
+            </li>
+          </ul>
+        </nav>
 
-    <nav class="hidden laptop:block">
-      <ul class="flex items-center laptop:gap-(--space-m) desktop:gap-(--space-xl)">
-        <li
-          v-for="link in navLinks"
-          :key="link.to"
-        >
-          <UiNavLink
-            :to="link.to"
-            :label="link.label"
-          />
-        </li>
-      </ul>
-    </nav>
+        <div class="hidden laptop:block">
+          <UiBaseButton to="/contacts" />
+        </div>
+
+      </div>
+
+    </div>
+
   </header>
 </template>

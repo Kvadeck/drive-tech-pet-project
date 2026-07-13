@@ -3,9 +3,7 @@
 @theme {
     --breakpoint-laptop: 90rem;   /* 1440px */
     --breakpoint-desktop: 120rem; /* 1920px */
-
     /* Color system */
-
     /* Absolute */
     --color-white: #FFFFFF;
     --color-black: #000000;
@@ -42,16 +40,28 @@
 }
 
 :root {
+    /* @link https://utopia.fyi/space/calculator?c=390,14,1.2,1920,18,1.25,5,2,&s=0.75|0.5|0.25,1.5|2|3|4|6,m-xl|s-l|m-3xl&g=m,3xl,l,12 */
+
     /* Fluid spacing scale ( 390px → 1920px) */
+
+    /* Space 3xs: 4px → 5px */
     --space-3xs: clamp(0.25rem, 0.2341rem + 0.0654vw, 0.3125rem);
+    /* Space 2xs: 7px → 9px */
     --space-2xs: clamp(0.4375rem, 0.4056rem + 0.1307vw, 0.5625rem);
+    /* Space xs: 11px → 14px */
     --space-xs: clamp(0.6875rem, 0.6397rem + 0.1961vw, 0.875rem);
+    /* Space s: 14px → 18px */
     --space-s: clamp(0.875rem, 0.8113rem + 0.2614vw, 1.125rem);
+    /* Space m: 21px → 27px */
     --space-m: clamp(1.3125rem, 1.2169rem + 0.3922vw, 1.6875rem);
+    /* Space l: 28px → 36px */
     --space-l: clamp(1.75rem, 1.6225rem + 0.5229vw, 2.25rem);
+    /* Space xl: 42px → 54px */
     --space-xl: clamp(2.625rem, 2.4338rem + 0.7843vw, 3.375rem);
+    /* Space 2xl: 56px → 72px */
     --space-2xl: clamp(3.5rem, 3.2451rem + 1.0458vw, 4.5rem);
-    --space-3xl: clamp(6.125rem, 5.6789rem + 1.8301vw, 7.875rem);
+    /* Space 3xl: 84px → 108px */
+    --space-3xl: clamp(5.25rem, 4.8676rem + 1.5686vw, 6.75rem);
 
     /* One-up pairs */
     --space-3xs-2xs: clamp(0.25rem, 0.1703rem + 0.3268vw, 0.5625rem);
@@ -62,26 +72,27 @@
     --space-l-xl: clamp(1.75rem, 1.3358rem + 1.6993vw, 3.375rem);
     --space-xl-2xl: clamp(2.625rem, 2.1471rem + 1.9608vw, 4.5rem);
     --space-2xl-3xl: clamp(3.5rem, 2.3848rem + 4.5752vw, 7.875rem);
+
+    /* Custom pairs */
+    /* Space m-xl: 21px → 54px */
+    --space-m-xl: clamp(1.3125rem, 0.7868rem + 2.1569vw, 3.375rem);
+    /* Space s-l: 14px → 36px */
+    --space-s-l: clamp(0.875rem, 0.5245rem + 1.4379vw, 2.25rem);
+    /* Space m-3xl: 21px → 108px */
+    --space-m-3xl: clamp(1.3125rem, -0.0735rem + 5.6863vw, 6.75rem);
+
+    --grid-max-width: 114.75rem;
+    --grid-gutter: var(--space-m-3xl, clamp(1.3125rem, -0.154rem + 6.0166vw, 6.75rem));
+    --grid-columns: 12;
 }
 
-/* Ограничивает контент по ширине: после 1920px размеры замирают */
-@utility page {
-    max-width: 120rem;
+.u-container {
+    max-width: var(--grid-max-width);
+    padding-inline: var(--grid-gutter);
     margin-inline: auto;
 }
 
-/*
- * Боковые отступы (gutter) двумя плавными отрезками:
- *   мобилка 390px  → 16px
- *   laptop  1440px → 80px
- *   desktop 1920px → 162px  (дальше упирается в max)
- */
-@utility gutter {
-    /* отрезок 1: 390px → 1440px, 16px → 80px */
-    padding-inline: clamp(1rem, -0.4857rem + 6.0952vw, 5rem);
-
-    /* отрезок 2: 1440px → 1920px, 80px → 162px */
-    @variant laptop {
-        padding-inline: clamp(5rem, -10.375rem + 17.0833vw, 10.125rem);
-    }
+.u-grid {
+    display: grid;
+    gap: var(--grid-gutter);
 }
