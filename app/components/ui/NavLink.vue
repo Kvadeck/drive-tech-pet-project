@@ -11,7 +11,7 @@ defineProps<Props>()
   <NuxtLink
     :to="to"
     exact-active-class="bg-dark-08 border border-dark-20 text-white font-medium px-4.5 py-2.5"
-    class="rounded-md text-sm/normal font-normal text-grey-50 transition-colors hover:text-white"
+    class="focus-ring rounded-md text-sm/normal font-normal text-grey-50 transition-colors hover:text-white"
   >
     {{ label }}
   </NuxtLink>

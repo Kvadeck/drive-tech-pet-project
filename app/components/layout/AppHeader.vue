@@ -33,12 +33,11 @@ const navLinks: NavLink[] = [
         </nav>
 
         <div class="hidden laptop:block">
-          <UiBaseButton to="/contacts" />
+          <UiBaseButton to="/contacts">
+            Contact Us
+          </UiBaseButton>
         </div>
-
       </div>
-
     </div>
-
   </header>
 </template>

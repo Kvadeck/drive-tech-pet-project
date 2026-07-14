@@ -86,6 +86,13 @@
     --grid-columns: 12;
 }
 
+@utility focus-ring {
+    &:focus-visible {
+        outline: 2px solid var(--color-yellow-55);
+        outline-offset: 2px;
+    }
+}
+
 .u-container {
     max-width: var(--grid-max-width);
     padding-inline: var(--grid-gutter);
