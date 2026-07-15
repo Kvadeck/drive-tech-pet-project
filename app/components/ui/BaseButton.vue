@@ -15,7 +15,7 @@ const emit = defineEmits<{
 
 const buttonClasses = [
   'inline-flex items-center justify-center',
-  'rounded-md text-sm/normal desktop:text-lg/normal font-medium',
+  'rounded-md text-ui-step-0/normal font-inter font-medium',
   'px-3.5 py-2.5 desktop:px-5 desktop:py-3.5',
   'bg-yellow-55 text-black',
   'transition-colors',

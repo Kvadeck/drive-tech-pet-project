@@ -1,3 +1,5 @@
+<!--TODO: Размеры прыгают по изменению окна, а должно быть плавно с учётом Utopia -->
+
 <script setup lang="ts">
 interface NavLink {
   label: string
@@ -14,7 +16,7 @@ const navLinks: NavLink[] = [
 
 <template>
   <header class="bg-dark-10">
-    <div class="desktop:py-(--space-m) laptop:py-(--space-s) u-container u-grid">
+    <div class="u-container u-grid py-(--space-s-m)">
       <div class="flex items-center justify-between">
         <LayoutAppLogo />
 
